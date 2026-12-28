@@ -4,6 +4,10 @@
 
 # Dock 9 dungeon POC — current scope, 2026-09-09
 
+**Terrain extension, 2026-10-03:** seeded industrial room outlines and connecting bridges
+are authorized. `Dock9_Procedural` is now the entry scene; this document's authored
+`Dock9_Dungeon` remains the baseline. See [PROCEDURAL_TERRAIN.md](PROCEDURAL_TERRAIN.md).
+
 **Alpha extension, 2026-10-02:** the user authorized gems and new breakable crates/chests
 after a fresh functional baseline. See [ALPHA_0_0_1.md](ALPHA_0_0_1.md) for the current
 loot, collection-window and checkpoint contract. It supersedes the gem exclusion below;

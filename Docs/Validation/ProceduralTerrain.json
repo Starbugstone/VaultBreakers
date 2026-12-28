@@ -1,0 +1,125 @@
+{
+  "generatorVersion": 1,
+  "scene": "Assets/Vaultbreakers/Scenes/Prototype/Dock9_Procedural.unity",
+  "editor": "6000.4.4f1",
+  "automatedTests": {
+    "EditMode": {
+      "result": "Passed",
+      "total": "203",
+      "passed": "203",
+      "failed": "0",
+      "skipped": "0"
+    },
+    "PlayMode": {
+      "result": "Passed",
+      "total": "81",
+      "passed": "81",
+      "failed": "0",
+      "skipped": "0"
+    }
+  },
+  "graphicsRuns": [
+    {
+      "label": "ProceduralTerrain_9001",
+      "seed": 9001,
+      "loggedSeedsIncludingReplay": [
+        9001,
+        9001
+      ],
+      "session": {
+        "kind": "Scripted virtual controller; privileged world-state navigation; no human participant",
+        "policy": 0,
+        "meleeSwings": 19,
+        "shots": 21,
+        "guardRaises": 0,
+        "blocks": 0,
+        "dodges": 0,
+        "deaths": 0,
+        "shotsWhileGuardRaised": 0,
+        "shotsWhileShieldControllerRaised": 0,
+        "firstWaveSeconds": 3.5913286209106445,
+        "damageTaken": 0.0,
+        "completed": true,
+        "replayReset": true,
+        "enemyDrops": 18,
+        "cratesBroken": 6,
+        "chestsBroken": 3,
+        "gemsSpawned": 134,
+        "gemsCollected": 134,
+        "gemTotal": 134,
+        "gemsExpired": 0,
+        "peakGems": 18,
+        "lootReplayReset": true,
+        "understanding": "Not measurable by simulation",
+        "replayChoice": "Scripted replay reset only; no preference inferred"
+      },
+      "metrics": {
+        "durationSeconds": 36.06925,
+        "p95FrameMs": 13.89631,
+        "journeyRun": true,
+        "completed": true,
+        "frames": 2865,
+        "meanFrameMs": 10.3823,
+        "maxFrameMs": 225.8815,
+        "meanGcBytes": 49,
+        "maxGcBytes": 63898,
+        "gpu": "NVIDIA GeForce RTX 2060"
+      },
+      "evidenceFolder": "Docs/Images/ProceduralTerrain_9001"
+    },
+    {
+      "label": "ProceduralTerrain_N42_720p",
+      "seed": -42,
+      "loggedSeedsIncludingReplay": [
+        -42,
+        -42
+      ],
+      "session": {
+        "kind": "Scripted virtual controller; privileged world-state navigation; no human participant",
+        "policy": 4,
+        "meleeSwings": 16,
+        "shots": 30,
+        "guardRaises": 3,
+        "blocks": 1,
+        "dodges": 2,
+        "deaths": 0,
+        "shotsWhileGuardRaised": 0,
+        "shotsWhileShieldControllerRaised": 0,
+        "firstWaveSeconds": 3.113719940185547,
+        "damageTaken": 35.0,
+        "completed": true,
+        "replayReset": true,
+        "enemyDrops": 18,
+        "cratesBroken": 6,
+        "chestsBroken": 3,
+        "gemsSpawned": 134,
+        "gemsCollected": 134,
+        "gemTotal": 134,
+        "gemsExpired": 0,
+        "peakGems": 22,
+        "lootReplayReset": true,
+        "understanding": "Not measurable by simulation",
+        "replayChoice": "Scripted replay reset only; no preference inferred"
+      },
+      "metrics": {
+        "durationSeconds": 37.80548,
+        "p95FrameMs": 13.8998,
+        "journeyRun": true,
+        "completed": true,
+        "frames": 3848,
+        "meanFrameMs": 8.18185,
+        "maxFrameMs": 118.3074,
+        "meanGcBytes": 36,
+        "maxGcBytes": 63898,
+        "gpu": "NVIDIA GeForce RTX 2060"
+      },
+      "evidenceFolder": "Docs/Images/ProceduralTerrain_N42_720p"
+    }
+  ],
+  "manualChecksRemaining": [
+    "Physical controller feel",
+    "Human playtest and subjective layout variety"
+  ],
+  "knownLogWarning": "Pre-existing ComputeBuffer disposal warning on player shutdown",
+  "runtimeAssemblySha256": "f367fc8504c2f2ff43f5605c90f8795f9ee22ed54353d7aa6f5b098920ce73db"
+}

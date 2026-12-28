@@ -8,6 +8,10 @@ and breakable gold-marked crates/chests. See [alpha scope and validation](Docs/A
 It draws on Minecraft Dungeons for readability and pacing,
 while keeping the Shatterbelt lore and modular Breaker Rig combat.
 
+The current workspace adds [procedural Dock9 terrain](Docs/PROCEDURAL_TERRAIN.md): seeded
+room outlines, bridges and industrial scenery. New Run generates another layout; retry
+keeps it. The downloadable Alpha 0.0.1 release predates this extension.
+
 ![Alpha 0.0.1 chest debris and gem burst in the Windows build](Docs/Images/Alpha001_Final_1080p/chest-1-burst.png)
 
 Local Windows demo: `Builds/Vaultbreakers_POC/Vaultbreakers.exe`. Keep its folder intact.
@@ -34,7 +38,9 @@ git lfs fsck
 
 Open the project with the pinned Unity version, allow Package Manager to restore
 `Packages/manifest.json` and `Packages/packages-lock.json`, then open
-`Assets/Vaultbreakers/Scenes/Prototype/Dock9_Dungeon.unity` and press Play.
+`Assets/Vaultbreakers/Scenes/Prototype/Dock9_Procedural.unity` and press Play.
+The pause screen shows the terrain seed. Launch the Windows player with
+`--terrain-seed 9001` for a repeatable layout. `Dock9_Dungeon.unity` retains the authored route.
 The modular equipment showcase is in
 `Assets/Vaultbreakers/Scenes/Test/Avatar_Showcase.unity`.
 

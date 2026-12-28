@@ -1,12 +1,20 @@
 # Vaultbreakers — current project status
 
-Updated 2026-10-02. Unity **6000.4.4f1**, URP 17.4.0, Windows PC.
+Updated 2026-10-03. Unity **6000.4.4f1**, URP 17.4.0, Windows PC.
 
-The playable entry scene is **Dock9_Dungeon**, a three-zone arcade combat POC in the
+The playable entry scene is **Dock9_Procedural**, a three-zone arcade combat POC in the
 Shatterbelt. The current art pass rebuilds the route as an industrial orbital dock with richer surfaces,
 layered character equipment, contact shadows, reflections and a compact instrument-style HUD.
 The fixed-angle camera retains bounded tracking and short transitions. The visual target and
 user override are in [ART_DIRECTION_AA.md](ART_DIRECTION_AA.md).
+
+**Procedural terrain:** the user's 2026-10-03 request adds seeded industrial platforms,
+varied room outlines and bridge widths. Retry preserves terrain; New Run changes the seed.
+The pause screen shows the seed, and `--terrain-seed 9001` locks it for reproduction.
+The authored `Dock9_Dungeon` remains a reference/regression scene. See
+[PROCEDURAL_TERRAIN.md](PROCEDURAL_TERRAIN.md) for generation and validation.
+The extension passed **203 EditMode + 81 PlayMode tests**, a Windows development build,
+and two complete seeded controller simulations at 1080p/720p with all gems and replay reset.
 
 **Alpha 0.0.1:** the user's later request adds multi-gem enemy drops, proximity collection,
 and new breakable crates/chests after a fresh baseline test. The authoritative behavior,
@@ -14,7 +22,7 @@ reference research and validation are in [ALPHA_0_0_1.md](ALPHA_0_0_1.md).
 
 ## Play
 
-Open `Assets/Vaultbreakers/Scenes/Prototype/Dock9_Dungeon.unity` and press Play, or run
+Open `Assets/Vaultbreakers/Scenes/Prototype/Dock9_Procedural.unity` and press Play, or run
 `Builds/Vaultbreakers_POC/Vaultbreakers.exe`. The standalone folder must remain intact.
 
 | Action | Controller | Keyboard / mouse |
@@ -41,8 +49,9 @@ regression arena retains `PrototypeBalance.asset`.
 2. Repo Transfer Court: five Grunts and three Repo Shooters.
 3. Black-glass Vault: four Grunts, two Shooters and one Heavy Bruiser, then the vault core.
 
-Each combat floor is 24 × 24 metres, almost three times the previous area. The fixed-angle
-camera follows within the room. Enemy health is Grunt 18, Shooter 14 and Bruiser 42.
+Each generated room reserves a 24 × 24 metre combat floor and adds seeded side extensions.
+The fixed-angle camera follows within the generated room. Enemy health is Grunt 18,
+Shooter 14 and Bruiser 42. Encounter spacing and centre-route anchors remain fixed.
 
 Exits seal during combat. Clearing a zone gives a three-second gem collection window,
 then opens the gate; walking through the bridge starts
@@ -84,6 +93,8 @@ current environment and actor refinements. The original player entry script
 now delegates to it. `generate_arena_assets.py` produces the retained test-arena/prop assets.
 `export_animation_clips.py` refreshes the shared animation export; `report_source_assets.py`
 checks the saved Blender files. Unity setup regenerates imports, materials, prefabs and scenes.
+Procedural scenery is code-native geometry in `DungeonTerrainGeometry`, sharing the existing
+material palette. `VaultbreakersProceduralTerrainBuilder` bakes the editor preview during setup.
 
 Run `python3 Tools/Unity/validate.py <label> setup EditMode PlayMode build` from WSL.
 No Unity package was added. The original `Prototype_Arena`, showcase and isolated test bed
@@ -93,14 +104,14 @@ remain available for regression testing and equipment inspection.
 
 See [DUNGEON_POC.md](DUNGEON_POC.md) for the user's clarified scope and
 [POC_RESULTS.md](POC_RESULTS.md) for the actual checks, captures and measured limitations.
-Gems and breakable caches are the explicitly authorized first extension. Gauges, Relic powers,
+Gems, breakable caches and procedural terrain are explicitly authorized extensions. Gauges, Relic powers,
 cards/scanning, pets, persistence and co-op remain subsequent milestones. Energy gem totals
 do not grant combat bonuses in this slice.
 The user authorized scripted controller simulation and reviewer judgement while AFK.
 Fresh-player discoverability, physical controller feel and subjective enjoyment remain
 unmeasured follow-up checks, not blockers for this delivery.
 
-The current alpha passed **187 EditMode + 76 PlayMode tests**, including the new gem,
+The alpha before procedural terrain passed **187 EditMode + 76 PlayMode tests**, including the gem,
 container, animated-muzzle and debris lifecycle checks. The pre-alpha combat baseline
 passed 177 EditMode + 69 PlayMode tests before implementation. Current standalone evidence
 is recorded in the alpha report.
