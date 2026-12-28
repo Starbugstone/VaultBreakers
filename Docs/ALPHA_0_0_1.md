@@ -17,9 +17,7 @@ All **177 EditMode and 69 PlayMode** tests passed again, including death/retry, 
 controller handling and reset behavior. No C# errors or gameplay exceptions were found.
 
 Evidence: [controller session](Images/Alpha001_Baseline/session.json),
-[frame measurements](Images/Alpha001_Baseline/metrics.json),
-[EditMode](Validation/Alpha001_Baseline_EditMode.xml),
-[PlayMode](Validation/Alpha001_Baseline_PlayMode.xml).
+[frame measurements](Images/Alpha001_Baseline/metrics.json).
 
 The route measured 14.05 ms mean / 27.73 ms P95 on the RTX 2060 while another Unity project
 was building. Screenshot stalls affect the maximum. This establishes functional readiness
@@ -105,8 +103,6 @@ single-payout enemy/container destruction, real melee/projectile damage, animate
 height, non-blocking pickups, pause, death/retry, collection gates, banking and replay.
 The debris test checks both cache types: six pieces, decreasing scale and alpha, pause
 freezing the effect, disappearance within one second, and full-size restoration on retry.
-Evidence: [EditMode XML](Validation/Alpha001_EditMode.xml),
-[PlayMode XML](Validation/Alpha001_PlayMode.xml).
 
 The final 1080p controller route completed all three rooms and replay: **18 enemy drops,
 6 crates, 3 chests, 134 gems spawned and collected, zero expired, peak 25 visible pickups**.
@@ -166,7 +162,7 @@ was at 1.36 m while the crate's top was 1.12 m. Its first low shot could hit, bu
 shots passed above the cache. The source models were raised along with their collision
 heights (crate collider 1.42 m, chest collider 1.52 m). The regression now fires through the actual animated
 caster in four cardinal directions for both cache types. The player's firing contract and
-avatar anchors are unchanged. [Failing reproduction](Validation/Alpha001_Muzzle_Reproduction.xml).
+avatar anchors are unchanged.
 
 The scripted route also now re-centres after loot detours before approaching gate posts.
 This changes the review driver's navigation, not player movement. Intact container export
