@@ -1,6 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
+using Unity.Collections;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace Vaultbreakers.Tests.EditMode
@@ -81,6 +84,34 @@ namespace Vaultbreakers.Tests.EditMode
                     }
             }
             finally {Object.DestroyImmediate(instance);}
+        }
+        [Test] public void DungeonCrateCollidersMatchTheVisibleCrates()
+        {
+            var scene=EditorSceneManager.OpenScene("Assets/Vaultbreakers/Scenes/Prototype/Dock9_Dungeon.unity",OpenSceneMode.Additive);
+            try
+            {
+                var roots=scene.GetRootGameObjects();
+                var crates=roots.SelectMany(r=>r.GetComponentsInChildren<BoxCollider>(true)).Where(c=>c.name=="Crate collision").ToArray();
+                Assert.That(crates.Length,Is.EqualTo(9),"Three crates per room.");
+                // The steel lid (0.90-0.98m) spans the crate; the height band excludes neighbouring lamp hoods.
+                var lids=new List<Vector3>();
+                foreach(var filter in roots.SelectMany(r=>r.GetComponentsInChildren<MeshFilter>(true)).Where(f=>f.name.StartsWith("Zone_") && f.name.EndsWith("Steel")))
+                    using(var data=MeshUtility.AcquireReadOnlyMeshData(filter.sharedMesh))
+                    using(var points=new NativeArray<Vector3>(data[0].vertexCount,Allocator.Temp))
+                    {
+                        data[0].GetVertices(points);
+                        lids.AddRange(points.Select(p=>filter.transform.TransformPoint(p)).Where(p=>p.y>.88f && p.y<.965f));
+                    }
+                foreach(var crate in crates)
+                {
+                    var centre=crate.transform.TransformPoint(crate.center);var half=Vector3.Scale(crate.size,crate.transform.lossyScale)*.5f;
+                    var lid=lids.Where(p=>Mathf.Abs(p.x-centre.x)<half.x+.05f && Mathf.Abs(p.z-centre.z)<half.z+.05f).ToArray();
+                    Assert.That(lid,Is.Not.Empty,"No visible crate at the collider "+centre);
+                    Assert.That(lid.Max(p=>p.x)-lid.Min(p=>p.x),Is.EqualTo(half.x*2).Within(.1f),"Crate width at "+centre);
+                    Assert.That(lid.Max(p=>p.z)-lid.Min(p=>p.z),Is.EqualTo(half.z*2).Within(.1f),"Crate depth at "+centre);
+                }
+            }
+            finally {EditorSceneManager.CloseScene(scene,true);}
         }
         [Test] public void RebuiltAssetsHaveFiniteGeometryAndConsistentImportSettings()
         {

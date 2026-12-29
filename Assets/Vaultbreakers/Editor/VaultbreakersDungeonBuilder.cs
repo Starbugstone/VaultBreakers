@@ -33,8 +33,9 @@ namespace Vaultbreakers.Editor
                     ColliderBox("Pillar collision",new Vector3(x,1,z+y),new Vector3(.85f,2.8f,.85f),environment.transform);
                 foreach(var x in new[]{-5.44f,5.44f})foreach(var y in new[]{-8f,8f})
                     ColliderBox("Lamp collision",new Vector3(x,.5f,z+y),new Vector3(.65f,1,.65f),environment.transform);
+                // Blender coordinates: the FBX import turns the room by 180 degrees, so both axes flip.
                 foreach(var point in new[]{new Vector2(-8,3),new Vector2(8,-3),new Vector2(-6,-8)})
-                    ColliderBox("Crate collision",new Vector3(point.x,.48f,z-point.y),new Vector3(1.2f,.96f,1),environment.transform);
+                    ColliderBox("Crate collision",new Vector3(-point.x,.48f,z-point.y),new Vector3(1.2f,.96f,1),environment.transform);
                 if(room==2)ColliderBox("Core cache collision",new Vector3(0,.65f,z+7),new Vector3(1.95f,1.3f,1.05f),environment.transform);
                 foreach(var x in new[]{-2.8f,2.8f})
                     ColliderBox("Gate post collision",new Vector3(x,1.5f,z+10),new Vector3(.85f,3,.85f),environment.transform);
