@@ -28,6 +28,9 @@ namespace Vaultbreakers.UI
         private string lastObjective;
         private readonly System.Collections.Generic.List<System.Action> refreshOptions=new();
         private GameObject pausePanel;
+        private Vaultbreakers.Dungeon.ProceduralDungeonTerrain terrain;
+        private Text terrainSeed;
+        private int? lastTerrainSeed;
         private Button resume;
         private bool wasPaused;
         private bool deviceLost;
@@ -107,6 +110,11 @@ namespace Vaultbreakers.UI
         private void Update()
         {
             if(zone==null || canvas==null)return;
+            if (terrain != null && terrainSeed != null && lastTerrainSeed != terrain.ActiveSeed)
+            {
+                lastTerrainSeed = terrain.ActiveSeed;
+                terrainSeed.text = "TERRAIN SEED  " + terrain.ActiveSeed + (terrain.RandomizeNewRuns ? "" : "  /  FIXED");
+            }
             if (loot != null && lastGems != loot.Wallet.Total) { lastGems = loot.Wallet.Total; gemText.text = lastGems.ToString("000"); }
             if(Gamepad.current!=null && (Gamepad.current.leftStick.ReadValue().sqrMagnitude>.05f || Gamepad.current.buttonSouth.isPressed || Gamepad.current.rightTrigger.isPressed))usedPad=Gamepad.current;
             var hp=Mathf.CeilToInt(zone.Player.CurrentHealth);var stability=Mathf.CeilToInt(shield.Stability);
@@ -157,6 +165,8 @@ namespace Vaultbreakers.UI
             pausePanel=shade.gameObject;
             var card=Panel("Pause card",shade,new Vector2(.5f,.5f),new Vector2(.5f,.5f),Vector2.zero,new Vector2(600,760),ink);
             Label("Pause title",card,"TAKE A BREATHER",34,new Vector2(36,-30),new Vector2(540,50),FontStyle.Bold);
+            terrain = GetComponent<Vaultbreakers.Dungeon.ProceduralDungeonTerrain>();
+            if (terrain != null) terrainSeed = Label("Terrain seed",card,"",14,new Vector2(38,-82),new Vector2(524,22),FontStyle.Normal,cyan);
             resume=Button(card,"RESUME",-112,()=>{deviceLost=false;lastState=(ZoneState)(-1);zone.SetPaused(false);});
             Button(card,"RETRY CHECKPOINT",-170,()=>zone.RestartWave());
             Button(card,"NEW RUN",-228,()=>zone.RestartRun());

@@ -32,6 +32,7 @@ namespace Vaultbreakers.Editor
 
                 VaultbreakersSceneBuilder.BuildPrototypeArena(prefab);
                 VaultbreakersDungeonBuilder.Build();
+                VaultbreakersProceduralTerrainBuilder.Build();
                 VaultbreakersSceneBuilder.BuildShowcaseScene(prefab);
                 VaultbreakersSceneBuilder.BuildTestBedScene();
                 VaultbreakersSceneBuilder.ConfigureBuildScenes();

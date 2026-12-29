@@ -8,6 +8,10 @@
 **Primary input:** Xbox-style controller  
 **Core mantra:** **Your class is what you scanned.**
 
+Current delivered scope is tracked in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+The 2026-10-03 user request explicitly authorizes [procedural Dock 9 terrain](PROCEDURAL_TERRAIN.md),
+superseding this baseline's procedural-generation non-goal.
+
 ---
 
 # 1. Purpose

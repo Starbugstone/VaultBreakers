@@ -1,5 +1,9 @@
 # Dock 9 visual overhaul — 2026-10-02
 
+**Terrain extension, 2026-10-03:** [PROCEDURAL_TERRAIN.md](PROCEDURAL_TERRAIN.md) adds a
+code-generated industrial scene using this palette and lighting. Its room outlines and
+bridges vary around the reserved combat footprint. The original authored scene remains.
+
 The user rejected the previous visual quality and requested a complete graphics overhaul
 toward a polished AA presentation while preserving fluid arcade combat. They selected
 **stylized AA: strong silhouettes, rich materials, cinematic lighting, readable combat**

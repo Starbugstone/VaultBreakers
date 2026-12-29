@@ -98,6 +98,8 @@ namespace Vaultbreakers.Debugging
             while(zone.State!=ZoneState.Fighting)yield return null;
             firstWaveStarted=Time.unscaledTime;
             yield return new WaitForSecondsRealtime(.2f);
+            if (Array.IndexOf(args,"--poc-terrain-overview") >= 0 && zone.GetComponent<Vaultbreakers.Dungeon.ProceduralDungeonTerrain>() != null)
+                yield return CaptureTerrainOverview();
             // Keep the three-role workload alive throughout the synthetic performance sample.
             if(!journeyRun)foreach(var enemy in zone.Spawner.Roster.Instances)if(enemy.gameObject.activeSelf)enemy.Health.Configure(1000000);
             ScreenCapture.CaptureScreenshot(Path.Combine(output,"01-arena.png"));
@@ -294,6 +296,32 @@ namespace Vaultbreakers.Debugging
             }
             InputSystem.QueueStateEvent(pad,state);
             if(elapsed>2){if(samples<frameSamples.Length)frameSamples[samples]=Time.unscaledDeltaTime;samples++;totalFrame+=Time.unscaledDeltaTime;maxFrame=Mathf.Max(maxFrame,Time.unscaledDeltaTime);var bytes=gc.Valid?gc.LastValue:0;totalAllocation+=bytes;maxAllocation=Math.Max(maxAllocation,bytes);}
+        }
+        private IEnumerator CaptureTerrainOverview()
+        {
+            // Diagnostic view of the whole generated footprint, captured from the real player.
+            var gameplay = Camera.main;
+            var hud = zone.GetComponent<CombatHud>().Canvas;
+            var wasPaused = zone.IsPaused; var fog = RenderSettings.fog;
+            var hudEnabled = hud.enabled; var cameraEnabled = gameplay.enabled;
+            var host = new GameObject("Terrain overview camera"); host.transform.SetParent(transform, false);
+            var view = host.AddComponent<Camera>(); view.CopyFrom(gameplay);
+            view.orthographicSize = Mathf.Max(25, 50 / view.aspect);
+            view.transform.SetPositionAndRotation(new Vector3(0,65,33.6f), Quaternion.Euler(90,90,0));
+            host.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing = true;
+            try
+            {
+                zone.SetPaused(true); hud.enabled = false; gameplay.enabled = false; RenderSettings.fog = false;
+                yield return new WaitForSecondsRealtime(.25f);
+                ScreenCapture.CaptureScreenshot(Path.Combine(output,"terrain-overview.png"));
+                yield return new WaitForSecondsRealtime(.25f);
+            }
+            finally
+            {
+                view.enabled = false; Destroy(host); gameplay.enabled = cameraEnabled;
+                hud.enabled = hudEnabled; RenderSettings.fog = fog; zone.SetPaused(wasPaused);
+            }
+            yield return null; // Let the HUD reconcile pause before the normal gameplay capture.
         }
         private IEnumerator CaptureCacheLoot(string prefix)
         {

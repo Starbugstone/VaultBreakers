@@ -56,7 +56,7 @@ namespace Vaultbreakers.Editor
         [MenuItem("Vaultbreakers/Review/Open prototype arena")]
         public static void OpenArena()
         {
-            EditorSceneManager.OpenScene(VaultbreakersDungeonBuilder.ScenePath);
+            EditorSceneManager.OpenScene(VaultbreakersProceduralTerrainBuilder.ScenePath);
             Debug.Log("Vaultbreakers Dock 9 dungeon opened and ready.");
         }
         public static void RunGraphicsReview()

@@ -119,6 +119,7 @@ namespace Vaultbreakers.Editor
         {
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene(VaultbreakersProceduralTerrainBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(VaultbreakersDungeonBuilder.ScenePath, true),
                 new EditorBuildSettingsScene(VaultbreakersSetupPaths.PrototypeScenePath, true),
                 new EditorBuildSettingsScene(VaultbreakersSetupPaths.ShowcaseScenePath, true),
