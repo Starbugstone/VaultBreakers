@@ -62,8 +62,10 @@ namespace Vaultbreakers.Tests.PlayMode
             yield return Fight();
             foreach(var enemy in zone.Spawner.Roster.Instances)if(enemy.gameObject.activeSelf)
                 Assert.That(Vector3.Distance(enemy.transform.position,zone.Player.transform.position),Is.GreaterThan(.9f));
+            Move(new Vector3(9.6f,0,-5.4f));zone.Player.GetComponent<CharacterController>().Move(Vector3.forward*2);
+            Assert.That(zone.Player.transform.position.z,Is.LessThan(-4.1f),"The visible crate at (9.6,-3.6) must block movement.");
             Move(new Vector3(9.6f,0,2));zone.Player.GetComponent<CharacterController>().Move(Vector3.forward*2);
-            Assert.That(zone.Player.transform.position.z,Is.LessThan(3.2f),"The visible crate at (9.6,3.6) must block movement.");
+            Assert.That(zone.Player.transform.position.z,Is.GreaterThan(3.8f),"Empty floor at (9.6,3.6) must not block movement.");
             Clear();yield return null;Move(new Vector3(3.36f,0,10));zone.Player.GetComponent<CharacterController>().Move(Vector3.forward*2);
             Assert.That(zone.Player.transform.position.z,Is.LessThan(11.5f),"An open gate's solid posts must still block movement.");
             zone.StartSelectedWave(2);yield return Fight();zone.EnterTraining();yield return null;
