@@ -4,6 +4,10 @@
 
 # Dock 9 dungeon POC — current scope, 2026-09-09
 
+**Terrain extension, 2026-10-03:** seeded industrial room outlines and connecting bridges
+are authorized. `Dock9_Procedural` is now the entry scene; this document's authored
+`Dock9_Dungeon` remains the baseline. See [PROCEDURAL_TERRAIN.md](PROCEDURAL_TERRAIN.md).
+
 **Alpha extension, 2026-10-02:** the user authorized gems and new breakable crates/chests
 after a fresh functional baseline. See [ALPHA_0_0_1.md](ALPHA_0_0_1.md) for the current
 loot, collection-window and checkpoint contract. It supersedes the gem exclusion below;
@@ -25,7 +29,7 @@ The user explicitly confirmed on 2026-09-09: finish and polish this combat POC f
 
 ## Playable redesign
 
-The entry scene is `Dock9_Dungeon`: three connected dressed salvage/vault combat zones,
+The authored scene is `Dock9_Dungeon` (the entry scene until 2026-10-03): three connected dressed salvage/vault combat zones,
 bridges, sealed exits, room checkpoints, a final recovered vault core and replay. First encounter
 contains three Scrap Grunts; later encounters add Repo Shooters and a Heavy Bruiser. Run-local
 salvage score provides arcade feedback, without a persistent economy or inventory.

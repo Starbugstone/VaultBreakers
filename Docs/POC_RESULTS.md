@@ -10,7 +10,8 @@ No human playtest findings or replay preference are claimed.
 Run `Builds/Vaultbreakers_POC/Vaultbreakers.exe`, or use the packaged Windows ZIP.
 Keep/extract the entire folder. The package includes 720p/1080p windowed launchers,
 controls and licensing. Unity 6000.4.4f1, URP 17.4.0, Windows x64, explicit development build.
-The first scene is `Assets/Vaultbreakers/Scenes/Prototype/Dock9_Dungeon.unity`.
+The first scene in that build was `Assets/Vaultbreakers/Scenes/Prototype/Dock9_Dungeon.unity`;
+since 2026-10-03 it is `Dock9_Procedural.unity`.
 
 Three connected, dressed combat rooms with sealed gates, bridges, checkpoints, three enemy
 roles, a final vault-core recovery and replay. Each floor is **24 × 24 metres**, up from

@@ -25,6 +25,7 @@ namespace Vaultbreakers.Gems
         private Slot[] slots;
         private int serial;
         private Vector3 roomOrigin;
+        private Vaultbreakers.Dungeon.ProceduralDungeonTerrain terrain;
         public int ActiveCount { get; private set; }
         public int SpawnedUnits { get; private set; }
         public int CollectedUnits { get; private set; }
@@ -43,6 +44,7 @@ namespace Vaultbreakers.Gems
         public void Initialize()
         {
             if (slots != null) return;
+            terrain = GetComponent<Vaultbreakers.Dungeon.ProceduralDungeonTerrain>();
             slots = new Slot[Mathf.Max(8, balance.capacity)];
             for (var i = 0; i < slots.Length; i++)
             {
@@ -154,7 +156,12 @@ namespace Vaultbreakers.Gems
             return best < float.MaxValue;
         }
         private Vector3 ClampToRoom(Vector3 p)
-        { p.x = Mathf.Clamp(p.x, roomOrigin.x - 11.2f, roomOrigin.x + 11.2f); p.z = Mathf.Clamp(p.z, roomOrigin.z - 11.2f, roomOrigin.z + 11.2f); return p; }
+        {
+            if (terrain != null && terrain.Layout != null)
+                return terrain.Layout.ClampPickup(p, Mathf.RoundToInt(roomOrigin.z / Vaultbreakers.Dungeon.DungeonLayout.RoomSpacing));
+            p.x = Mathf.Clamp(p.x, roomOrigin.x - 11.2f, roomOrigin.x + 11.2f);
+            p.z = Mathf.Clamp(p.z, roomOrigin.z - 11.2f, roomOrigin.z + 11.2f); return p;
+        }
         private void Release(Slot slot)
         { slot.active = false; slot.visual.gameObject.SetActive(false); ActiveCount--; }
         public void Clear()

@@ -4,6 +4,10 @@
 
 # Current scope override
 
+**Procedural terrain override, 2026-10-03:** the user requested generated terrains.
+Seeded Dock 9 combat platforms and bridges are now authorized; see
+[PROCEDURAL_TERRAIN.md](PROCEDURAL_TERRAIN.md). Combat/reset safety gates still apply.
+
 **Alpha 0.0.1 override, 2026-10-02:** the user requested a fresh baseline check followed by
 enemy gem bursts, proximity collection and new breakable crates/chests. The baseline
 passed 177 EditMode + 69 PlayMode tests and a current Windows controller route/replay.
