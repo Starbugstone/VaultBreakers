@@ -13,8 +13,7 @@ thin echo. Its vertex-color URP shader fades the ribbon without a filled disc. T
 dungeon-specific circular LineRenderer is removed, and the dungeon explicitly enables the
 shared slash. Existing hit sparks, damage, attack timing, lunge and the hammer are retained.
 
-- **177 EditMode + 69 PlayMode tests pass**: [EditMode XML](Validation/Slash_EditMode.xml),
-  [PlayMode XML](Validation/Slash_PlayMode.xml).
+- **177 EditMode + 69 PlayMode tests pass**.
 - Checks include idle/run facing in four directions, recovery from a pitched dodge pose,
   finite slash vertices through attack/recovery, and the real dungeon's slash visibility.
 - The initial effect test caught a negative floating-point sine at the tapered tip; clamping
@@ -59,8 +58,8 @@ readable silhouettes. Deck labels were corrected for the gameplay camera and sep
 ## Build and tests
 
 - Pinned Unity 6000.4.4f1 / URP 17.4.0: setup, compile and Windows development build succeed.
-- **175/175 EditMode tests pass** on the delivery assets; [XML](Validation/AA_EditMode.xml).
-- **66/66 PlayMode tests pass** on the final runtime code; [XML](Validation/AA_PlayMode.xml).
+- **175/175 EditMode tests pass** on the delivery assets.
+- **66/66 PlayMode tests pass** on the final runtime code.
   Subsequent edits only changed generated surfaces, lighting and a decorative label;
   setup, EditMode, build and actual-player route checks were repeated afterward.
 - All model `.meta` identities remain. Schema-1 bones and socket/module checks pass.

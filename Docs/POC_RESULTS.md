@@ -30,8 +30,8 @@ SMAA, distinct enemy warnings, barrel-parallax correction and the shield normal 
 Fourteen original cues and a [listen-through sequence](Audio/ReviewSequence.wav) are exported;
 [PCM inspection](Audio/SignalReview.json) verifies finite, bounded cues with silent endpoints.
 
-- **175 EditMode tests passed**, zero failed/skipped: [XML](Validation/EditMode.xml).
-- **66 PlayMode tests passed**, zero failed/skipped: [XML](Validation/PlayMode.xml).
+- **175 EditMode tests passed**, zero failed/skipped.
+- **66 PlayMode tests passed**, zero failed/skipped.
 - Final Windows development build succeeded; no C# errors.
 - Tests cover action conflicts, damage, directional guard, dodge collision/invulnerability,
   pooling, enemy tells/attacks, repeated wave runs, death/retry, gates/props, score/core reset,

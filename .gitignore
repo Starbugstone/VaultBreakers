@@ -19,6 +19,8 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
+# Raw Unity test results; write the outcome in the docs instead.
+/Docs/Validation/*.xml
 
 # Unity metadata created beside local diagnostic logs is also machine output.
 /Assets/Vaultbreakers/Logs/
